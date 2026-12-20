@@ -357,11 +357,7 @@ class FolderCard extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(
-                              icon,
-                              size: 32,
-                              color: iconColor,
-                            ),
+                            Icon(icon, size: 32, color: iconColor),
                             const SizedBox(height: 10),
                             Text(
                               title,
@@ -409,10 +405,7 @@ class FolderCard extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(7),
                   ),
-                  border: Border.all(
-                    color: Colors.white,
-                    width: 1.5,
-                  ),
+                  border: Border.all(color: Colors.white, width: 1.5),
                 ),
               ),
             ),
@@ -821,10 +814,29 @@ class _CollectionPageState extends State<CollectionPage> {
                                   ),
                                   const SizedBox(height: 5),
                                   const Text(
-                                    'Tekan tombol + untuk menambahkan.',
+                                    'Mulai simpan hal-hal kesukaanmu.',
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: Color(0xFFAA9BB0),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 18),
+                                  FilledButton.icon(
+                                    onPressed: () => showItemForm(),
+                                    icon: const Icon(Icons.add),
+                                    label: const Text(
+                                      'Tambah koleksi pertama',
+                                    ),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: widget.iconColor,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 18,
+                                        vertical: 12,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -852,9 +864,7 @@ class _CollectionPageState extends State<CollectionPage> {
                                     );
                                   },
                                   child: Container(
-                                    margin: const EdgeInsets.only(
-                                      bottom: 13,
-                                    ),
+                                    margin: const EdgeInsets.only(bottom: 13),
                                     padding: const EdgeInsets.all(14),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFFFFCF5),
@@ -865,9 +875,7 @@ class _CollectionPageState extends State<CollectionPage> {
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: purple.withValues(
-                                            alpha: 0.06,
-                                          ),
+                                          color: purple.withValues(alpha: 0.06),
                                           blurRadius: 5,
                                           offset: const Offset(1, 3),
                                         ),
