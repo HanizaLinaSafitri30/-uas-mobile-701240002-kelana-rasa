@@ -500,6 +500,7 @@ class _CollectionPageState extends State<CollectionPage> {
     );
 
     Uint8List? selectedImage = item?.imageBytes;
+    String? titleError;
 
     try {
       final result = await showDialog<bool>(
@@ -528,8 +529,16 @@ class _CollectionPageState extends State<CollectionPage> {
                     children: [
                       TextField(
                         controller: titleController,
+                        onChanged: (value) {
+                          if (value.trim().isNotEmpty) {
+                            setDialogState(() {
+                              titleError = null;
+                            });
+                          }
+                        },
                         decoration: InputDecoration(
                           labelText: 'Nama / Judul',
+                          errorText: titleError,
                           filled: true,
                           fillColor: widget.color.withValues(alpha: 0.5),
                           border: OutlineInputBorder(
@@ -625,8 +634,12 @@ class _CollectionPageState extends State<CollectionPage> {
                     ),
                     onPressed: () {
                       if (titleController.text.trim().isEmpty) {
+                        setDialogState(() {
+                          titleError = 'Nama / Judul wajib diisi.';
+                        });
                         return;
                       }
+
                       Navigator.pop(dialogContext, true);
                     },
                     child: const Text('Simpan'),
