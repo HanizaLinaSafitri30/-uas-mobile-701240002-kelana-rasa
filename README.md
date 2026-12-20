@@ -1,17 +1,20 @@
-# kelana_rasa
+﻿# Kelana Rasa
 
-A new Flutter project.
+Kelana Rasa adalah aplikasi mobile berbasis Flutter untuk menyimpan berbagai hal yang disukai dan kenangan pribadi.
 
-## Getting Started
+## Fitur
+- **Taman Kecil**: menyimpan daftar bunga favorit.
+- **Bingkai Kisah**: menyimpan daftar film.
+- **Lembar Aksara**: menyimpan daftar novel atau buku.
+- Menambahkan foto dan catatan.
+- Mengubah dan menghapus koleksi.
+- Menyimpan data menggunakan SQLite.
 
-This project is a starting point for a Flutter application.
+## Teknologi
+- Flutter
+- Dart
+- SQLite (sqflite)
+- Image Picker
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Pengembang
+Haniza Lina Safitri
