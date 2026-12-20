@@ -34,6 +34,11 @@ class DatabaseHelper {
             image_bytes BLOB
           )
         ''');
+
+        await db.execute('''
+          CREATE INDEX idx_collections_key
+          ON collections (collection_key)
+        ''');
       },
     );
   }
@@ -59,7 +64,7 @@ class DatabaseHelper {
     return await db.insert(
       'collections',
       item,
-      conflictAlgorithm: ConflictAlgorithm.replace,
+      conflictAlgorithm: ConflictAlgorithm.abort,
     );
   }
 
