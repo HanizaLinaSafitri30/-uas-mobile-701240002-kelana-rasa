@@ -42,16 +42,16 @@ class CollectionItem {
   }
 
   factory CollectionItem.fromMap(Map<String, dynamic> map) {
+    final image = map['image_bytes'];
+
     return CollectionItem(
       id: map['id'] as int,
       collectionKey: map['collection_key'] as String,
       title: map['title'] as String,
       note: map['note'] as String,
-      imageBytes: map['image_bytes'] == null
+      imageBytes: image == null
           ? null
-          : Uint8List.fromList(
-              map['image_bytes'] as Uint8List,
-            ),
+          : Uint8List.fromList(image as List<int>),
     );
   }
 }
@@ -579,9 +579,7 @@ class _CollectionPageState extends State<CollectionPage> {
                             });
                           }
                         },
-                        icon: const Icon(
-                          Icons.photo_library_outlined,
-                        ),
+                        icon: const Icon(Icons.photo_library_outlined),
                         label: const Text('Pilih foto'),
                       ),
                       if (selectedImage != null)
@@ -635,9 +633,7 @@ class _CollectionPageState extends State<CollectionPage> {
         );
 
         if (item == null) {
-          await DatabaseHelper.instance.insertItem(
-            newItem.toMap(),
-          );
+          await DatabaseHelper.instance.insertItem(newItem.toMap());
         } else {
           await DatabaseHelper.instance.updateItem(
             item.id!,
@@ -674,18 +670,14 @@ class _CollectionPageState extends State<CollectionPage> {
         ),
         actions: [
           TextButton(
-            onPressed: () {
-              Navigator.pop(dialogContext, false);
-            },
+            onPressed: () => Navigator.pop(dialogContext, false),
             child: const Text('Batal'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Colors.redAccent,
             ),
-            onPressed: () {
-              Navigator.pop(dialogContext, true);
-            },
+            onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text('Hapus'),
           ),
         ],
@@ -700,9 +692,7 @@ class _CollectionPageState extends State<CollectionPage> {
         if (!mounted) return;
 
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Gagal menghapus koleksi: $e'),
-          ),
+          SnackBar(content: Text('Gagal menghapus koleksi: $e')),
         );
       }
     }
@@ -736,10 +726,7 @@ class _CollectionPageState extends State<CollectionPage> {
               decoration: BoxDecoration(
                 color: widget.color,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: Colors.white,
-                  width: 3,
-                ),
+                border: Border.all(color: Colors.white, width: 3),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -769,9 +756,7 @@ class _CollectionPageState extends State<CollectionPage> {
             const SizedBox(height: 15),
             Expanded(
               child: isLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(),
-                    )
+                  ? const Center(child: CircularProgressIndicator())
                   : errorMessage != null
                       ? Center(
                           child: Column(
@@ -822,128 +807,230 @@ class _CollectionPageState extends State<CollectionPage> {
                               itemBuilder: (context, index) {
                                 final item = items[index];
 
-                                return Container(
-                                  margin: const EdgeInsets.only(
-                                    bottom: 13,
-                                  ),
-                                  padding: const EdgeInsets.all(14),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFFFCF5),
-                                    borderRadius: BorderRadius.circular(17),
-                                    border: Border.all(
-                                      color: widget.color,
-                                      width: 2,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: purple.withValues(
-                                          alpha: 0.06,
+                                return InkWell(
+                                  borderRadius: BorderRadius.circular(17),
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            CollectionDetailPage(
+                                          item: item,
+                                          color: widget.color,
+                                          iconColor: widget.iconColor,
+                                          icon: widget.icon,
                                         ),
-                                        blurRadius: 5,
-                                        offset: const Offset(1, 3),
                                       ),
-                                    ],
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      if (item.imageBytes != null) ...[
+                                    );
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(
+                                      bottom: 13,
+                                    ),
+                                    padding: const EdgeInsets.all(14),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFFFFCF5),
+                                      borderRadius: BorderRadius.circular(17),
+                                      border: Border.all(
+                                        color: widget.color,
+                                        width: 2,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: purple.withValues(
+                                            alpha: 0.06,
+                                          ),
+                                          blurRadius: 5,
+                                          offset: const Offset(1, 3),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      children: [
                                         ClipRRect(
                                           borderRadius:
                                               BorderRadius.circular(12),
-                                          child: Image.memory(
-                                            item.imageBytes!,
-                                            width: double.infinity,
-                                            height: 170,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 12),
-                                      ],
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Icon(
-                                            widget.icon,
-                                            color: widget.iconColor,
-                                            size: 25,
-                                          ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  item.title,
-                                                  style: const TextStyle(
-                                                    fontWeight:
-                                                        FontWeight.bold,
-                                                    fontSize: 15,
-                                                    color: purple,
+                                          child: item.imageBytes != null
+                                              ? Image.memory(
+                                                  item.imageBytes!,
+                                                  width: 90,
+                                                  height: 90,
+                                                  fit: BoxFit.cover,
+                                                )
+                                              : Container(
+                                                  width: 90,
+                                                  height: 90,
+                                                  color: widget.color,
+                                                  child: Icon(
+                                                    widget.icon,
+                                                    size: 35,
+                                                    color: widget.iconColor,
                                                   ),
                                                 ),
-                                                if (item.note.isNotEmpty) ...[
-                                                  const SizedBox(height: 6),
-                                                  Text(
-                                                    item.note,
-                                                    style: const TextStyle(
-                                                      fontSize: 12,
-                                                      height: 1.5,
-                                                      color: Color(
-                                                        0xFF796B87,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ],
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Expanded(
+                                          child: Text(
+                                            item.title,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 15,
+                                              color: purple,
                                             ),
                                           ),
-                                          PopupMenuButton<String>(
-                                            onSelected: (value) {
-                                              if (value == 'edit') {
-                                                showItemForm(item: item);
-                                              } else {
-                                                deleteItem(index);
-                                              }
-                                            },
-                                            itemBuilder: (context) => const [
-                                              PopupMenuItem(
-                                                value: 'edit',
-                                                child: Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.edit_outlined,
-                                                    ),
-                                                    SizedBox(width: 8),
-                                                    Text('Edit'),
-                                                  ],
-                                                ),
+                                        ),
+                                        PopupMenuButton<String>(
+                                          onSelected: (value) {
+                                            if (value == 'edit') {
+                                              showItemForm(item: item);
+                                            } else {
+                                              deleteItem(index);
+                                            }
+                                          },
+                                          itemBuilder: (context) => const [
+                                            PopupMenuItem(
+                                              value: 'edit',
+                                              child: Row(
+                                                children: [
+                                                  Icon(Icons.edit_outlined),
+                                                  SizedBox(width: 8),
+                                                  Text('Edit'),
+                                                ],
                                               ),
-                                              PopupMenuItem(
-                                                value: 'delete',
-                                                child: Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.delete_outline,
-                                                      color: Colors.red,
-                                                    ),
-                                                    SizedBox(width: 8),
-                                                    Text('Hapus'),
-                                                  ],
-                                                ),
+                                            ),
+                                            PopupMenuItem(
+                                              value: 'delete',
+                                              child: Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons.delete_outline,
+                                                    color: Colors.red,
+                                                  ),
+                                                  SizedBox(width: 8),
+                                                  Text('Hapus'),
+                                                ],
                                               ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 );
                               },
                             ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CollectionDetailPage extends StatelessWidget {
+  final CollectionItem item;
+  final Color color;
+  final Color iconColor;
+  final IconData icon;
+
+  const CollectionDetailPage({
+    super.key,
+    required this.item,
+    required this.color,
+    required this.iconColor,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: yellow,
+      appBar: AppBar(
+        backgroundColor: yellow,
+        foregroundColor: purple,
+        title: const Text(
+          'Detail Kenangan',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFCF5),
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: color, width: 3),
+              ),
+              child: item.imageBytes != null
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: Image.memory(
+                        item.imageBytes!,
+                        width: double.infinity,
+                        height: 280,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : Container(
+                      height: 200,
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: 65,
+                        color: iconColor,
+                      ),
+                    ),
+            ),
+            const SizedBox(height: 25),
+            Text(
+              item.title,
+              style: const TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+                color: purple,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: lilac,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.white, width: 3),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Catatan kecil ✿',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: purple,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    item.note.isEmpty
+                        ? 'Belum ada catatan untuk kenangan ini.'
+                        : item.note,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.8,
+                      color: Color(0xFF796B87),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
